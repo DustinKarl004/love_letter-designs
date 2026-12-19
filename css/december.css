@@ -1,0 +1,196 @@
+/* ================= December ================= */
+
+/* ---------- Holly & Gold ---------- */
+
+.tpl-holly {
+  --paper-bg: radial-gradient(ellipse at center, #fffdf7 40%, #f7eedc 100%);
+  --ink: #3b2622;
+  --ink-soft: #8a6f66;
+  --line: rgba(155, 28, 28, 0.16);
+  --title-color: #9b1c1c;
+  --pad-top: 26mm;
+  --pad-x: 26mm;
+  --pad-bottom: 26mm;
+}
+
+.tpl-holly .frame {
+  position: absolute;
+  border: solid #c9a24a;
+}
+
+.tpl-holly .frame-outer {
+  inset: 8mm;
+  border-width: 0.7mm;
+}
+
+.tpl-holly .frame-inner {
+  inset: 10mm;
+  border-width: 0.25mm;
+}
+
+.tpl-holly .holly {
+  position: absolute;
+  width: 44mm;
+}
+
+.tpl-holly .holly-tl {
+  top: 3mm;
+  left: 3mm;
+}
+
+.tpl-holly .holly-br {
+  right: 3mm;
+  bottom: 3mm;
+  transform: rotate(180deg);
+}
+
+.tpl-holly .divider {
+  width: 60mm;
+  margin: 2mm auto 0;
+}
+
+/* ---------- Snowy Night ---------- */
+
+.tpl-snow {
+  --paper-bg: #fbfdff;
+  --ink: #1f2f4a;
+  --ink-soft: #6c7f9c;
+  --line: rgba(72, 120, 190, 0.2);
+  --title-color: #ffffff;
+  --title-size: 16mm;
+  --pad-top: 0mm;
+  --pad-x: 24mm;
+  --pad-bottom: 26mm;
+}
+
+.tpl-snow .sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 72mm;
+  background: linear-gradient(180deg, #0b1a36 0%, #1c3766 65%, #2c4f86 100%);
+}
+
+.tpl-snow .sky svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tpl-snow .side-flakes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.tpl-snow .drift {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 22mm;
+}
+
+.tpl-snow .title {
+  height: 60mm;
+  padding-top: 16mm;
+  text-shadow: 0 0 6mm rgba(180, 210, 255, 0.45);
+}
+
+.tpl-snow .date {
+  margin-top: 7mm;
+}
+
+/* ---------- Twinkle Lights ---------- */
+
+.tpl-lights {
+  --paper-bg: radial-gradient(ellipse at top, #fffaf1 30%, #f6e8d2 100%);
+  --ink: #3d2b1f;
+  --ink-soft: #8c7461;
+  --line: rgba(140, 100, 60, 0.2);
+  --title-font: 'Mountains of Christmas', cursive;
+  --title-size: 11.5mm;
+  --title-color: #b3202e;
+  --pad-top: 46mm;
+  --pad-x: 24mm;
+  --pad-bottom: 24mm;
+}
+
+.tpl-lights .lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.tpl-lights .title {
+  font-weight: 700;
+}
+
+.tpl-lights .tartan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 12mm;
+  border-top: 0.8mm solid #d4a73a;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3.6mm, rgba(212, 167, 58, 0.7) 3.6mm 4mm, transparent 4mm 8mm),
+    repeating-linear-gradient(90deg, rgba(18, 82, 48, 0.6) 0 4mm, transparent 4mm 8mm),
+    repeating-linear-gradient(0deg, rgba(18, 82, 48, 0.6) 0 4mm, transparent 4mm 8mm),
+    #b3202e;
+}
+
+/* ---------- Peppermint Kiss ---------- */
+
+.tpl-peppermint {
+  --paper-bg: repeating-linear-gradient(45deg, #d62839 0 5mm, #fff 5mm 10mm);
+  --ink: #3a2326;
+  --ink-soft: #94727a;
+  --line: rgba(214, 40, 57, 0.18);
+  --title-color: #c01f31;
+  --title-size: 14mm;
+  --pad-top: 30mm;
+  --pad-x: 22mm;
+  --pad-bottom: 24mm;
+}
+
+.tpl-peppermint .panel {
+  position: absolute;
+  inset: 9mm;
+  border-radius: 5mm;
+  background: #fffdfd;
+  box-shadow: 0 0 0 1mm #fff, 0 1mm 4mm rgba(120, 0, 20, 0.25);
+}
+
+.tpl-peppermint .bow {
+  position: absolute;
+  top: 1.5mm;
+  left: 50%;
+  width: 38mm;
+  transform: translateX(-50%);
+}
+
+.tpl-peppermint .mint {
+  position: absolute;
+  width: 18mm;
+  bottom: 3mm;
+}
+
+.tpl-peppermint .mint-bl {
+  left: 3mm;
+  transform: rotate(-15deg);
+}
+
+.tpl-peppermint .mint-br {
+  right: 3mm;
+  transform: rotate(20deg);
+}
+
+.tpl-peppermint .candy-bar {
+  width: 50mm;
+  height: 1.8mm;
+  margin: 2mm auto 0;
+  border: 0.25mm solid #d62839;
+  border-radius: 1mm;
+  background: repeating-linear-gradient(45deg, #d62839 0 1.5mm, #fff 1.5mm 3mm);
+}

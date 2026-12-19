@@ -1,0 +1,164 @@
+/* Shared letter layout. Each template (css/<month>.css) sets the variables
+   and draws its own decorations inside .decor. */
+
+.paper {
+  --size: 1;
+  --font-scale: 1;
+  --fs: calc(5.4mm * var(--size) * var(--font-scale));
+  --lh: calc(9mm * var(--size));
+
+  /* template variables */
+  --paper-bg: #fff;
+  --ink: #3a2a2c;
+  --ink-soft: #7d6a6d;
+  --line: rgba(0, 0, 0, 0.12);
+  --title-font: 'Great Vibes', cursive;
+  --title-size: 15mm;
+  --title-color: #9b1c1c;
+  --pad-top: 22mm;
+  --pad-x: 24mm;
+  --pad-bottom: 22mm;
+
+  position: relative;
+  width: var(--paper-w);
+  height: var(--paper-h);
+  overflow: hidden;
+  background: var(--paper-bg);
+  color: var(--ink);
+  box-shadow: 0 10px 40px rgba(80, 30, 40, 0.18);
+  transform-origin: 0 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper .decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paper .decor svg {
+  display: block;
+}
+
+.paper .content {
+  position: absolute;
+  inset: var(--pad-top) var(--pad-x) var(--pad-bottom);
+  display: flex;
+  flex-direction: column;
+}
+
+.paper [contenteditable] {
+  outline: none;
+  border-radius: 1mm;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  transition: background-color 0.15s;
+}
+
+.paper [contenteditable]:hover {
+  background-color: rgba(255, 220, 120, 0.12);
+}
+
+.paper [contenteditable]:focus {
+  background-color: rgba(255, 220, 120, 0.18);
+}
+
+.paper [contenteditable]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ink-soft);
+  opacity: 0.5;
+}
+
+.paper .title {
+  margin: 0;
+  font-family: var(--title-font);
+  font-size: var(--title-size);
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--title-color);
+}
+
+.paper .date {
+  align-self: flex-end;
+  min-width: 40mm;
+  margin-top: 5mm;
+  font-family: var(--writing-font);
+  font-size: calc(var(--fs) * 0.85);
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.paper .greeting {
+  margin-top: 3mm;
+  font-family: var(--writing-font);
+  font-size: calc(var(--fs) * 1.15);
+  line-height: var(--lh);
+}
+
+.paper .body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-family: var(--writing-font);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--lh) - 0.3mm),
+    var(--line) calc(var(--lh) - 0.3mm),
+    var(--line) var(--lh)
+  );
+  background-attachment: local;
+}
+
+.paper.no-lines .body {
+  background-image: none;
+}
+
+.paper .closing {
+  align-self: flex-end;
+  min-width: 55mm;
+  margin-top: 4mm;
+  font-family: var(--writing-font);
+  font-size: calc(var(--fs) * 1.05);
+  text-align: right;
+}
+
+.paper .signature {
+  align-self: flex-end;
+  min-width: 55mm;
+  min-height: calc(var(--lh) * 1.3);
+  margin-top: 1mm;
+  font-family: var(--writing-font);
+  font-size: calc(var(--fs) * 1.4);
+  line-height: 1.3;
+  text-align: right;
+  border-bottom: 0.3mm solid transparent;
+}
+
+/* Blank signature still gets a line to sign on. */
+.paper .signature:empty {
+  border-bottom-color: var(--line);
+}
+
+/* Hints and highlights never appear in downloads or prints. */
+.paper.exporting [contenteditable]:empty::before {
+  content: none;
+}
+
+.paper.exporting [contenteditable] {
+  background-color: transparent !important;
+}
+
+@media print {
+  .paper [contenteditable]:empty::before {
+    content: none;
+  }
+
+  .paper [contenteditable] {
+    background-color: transparent !important;
+  }
+}
