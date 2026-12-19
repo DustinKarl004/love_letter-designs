@@ -1,6 +1,7 @@
 (function () {
   const MM_TO_PX = 96 / 25.4;
   const STORAGE_KEY = 'love-letters:v1';
+  const SIGNATURE = 'Dustin Karl';
   const THUMB_WIDTH = 100; // keep in sync with .thumb-paper in app.css
 
   // "Short" and "Long" are the common bond paper sizes in the Philippines.
@@ -273,8 +274,8 @@
   });
 
   $('clear').addEventListener('click', () => {
-    if (!confirm('Clear everything you wrote? (The design stays.)')) return;
-    state.fields = { ...template().defaults, date: '' };
+    if (!confirm('Clear the letter body so you can handwrite it? (Title, greeting, closing and date stay.)')) return;
+    state.fields = { ...template().defaults, date: defaultDate(), body: '', signature: SIGNATURE };
     save();
     renderPaper();
   });
@@ -388,8 +389,9 @@
     if (RETIRED_DEFAULTS.includes(state.fields[k])) state.fields[k] = template().defaults[k];
   });
 
-  if (!state.template || !state.fields.title) {
-    state.fields = { ...template().defaults, date: defaultDate(), ...state.fields };
+  // Only fill defaults on first visit; an intentionally blank letter stays blank.
+  if (!state.template || state.fields.title === undefined) {
+    state.fields = { ...template().defaults, date: defaultDate(), signature: SIGNATURE, ...state.fields };
   }
   // Older saves were stamped with the day they were opened; use the month's date instead.
   if (state.fields.date === todayText()) state.fields.date = defaultDate();
