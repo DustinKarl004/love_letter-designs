@@ -1,0 +1,5 @@
+﻿# Personal photos stay local: never pushed to GitHub/Vercel
+private/
+image1.jpg
+*-with-photo.pdf
+image2.jpg
