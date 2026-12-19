@@ -91,8 +91,15 @@
       color: #8f1420;
     }
 
+    /* Sized by fitSheet() so the A4 sheet scales down on phones. */
+    .sheet-wrap {
+      flex: none;
+      max-width: 100%;
+    }
+
     .sheet {
       position: relative;
+      transform-origin: 0 0;
       width: 210mm;
       height: 297mm;
       background: #fff;
@@ -373,8 +380,14 @@
         padding: 0;
       }
 
+      .sheet-wrap {
+        width: auto !important;
+        height: auto !important;
+      }
+
       .sheet {
         box-shadow: none;
+        transform: none !important;
       }
 
       [contenteditable] {
@@ -429,7 +442,8 @@
       <a class="back" href="index.html">← Back to letters</a>
     </aside>
 
-    <div class="sheet">
+    <div class="sheet-wrap" id="sheet-wrap">
+    <div class="sheet" id="sheet">
       <svg viewBox="0 0 210 297" xmlns="http://www.w3.org/2000/svg">
         <!-- Outer cut line: top flap, right tab, bottom flap, left tab -->
         <path
@@ -512,9 +526,26 @@
         <div class="from" contenteditable="plaintext-only" spellcheck="false">From: Dustin Karl</div>
       </div>
     </div>
+    </div>
   </div>
 
   <script>
+    // Scale the A4 sheet to fit narrow screens (printing always uses full size).
+    (function () {
+      const wrap = document.getElementById('sheet-wrap');
+      const sheet = document.getElementById('sheet');
+      function fitSheet() {
+        const w = sheet.offsetWidth;
+        const h = sheet.offsetHeight;
+        const scale = Math.min(1, (document.documentElement.clientWidth - 32) / w);
+        sheet.style.transform = 'scale(' + scale + ')';
+        wrap.style.width = w * scale + 'px';
+        wrap.style.height = h * scale + 'px';
+      }
+      window.addEventListener('resize', fitSheet);
+      fitSheet();
+    })();
+
     // Loops through the folding steps by adding .s1 … .s6 to the scene.
     (function () {
       const STEPS = [

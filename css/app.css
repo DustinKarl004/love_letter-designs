@@ -100,7 +100,7 @@ button {
 
 .layout {
   display: grid;
-  grid-template-columns: 300px 1fr;
+  grid-template-columns: 300px minmax(0, 1fr);
   min-height: calc(100vh - 70px);
 }
 
@@ -313,7 +313,7 @@ input[type='checkbox'] {
 
 @media (max-width: 860px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .sidebar {
@@ -325,8 +325,14 @@ input[type='checkbox'] {
     grid-template-columns: repeat(4, 1fr);
   }
 
+  /* Show the letter first on phones; controls follow below it. */
   .stage {
+    order: -1;
     padding: 16px;
+  }
+
+  .topbar {
+    padding: 12px 16px;
   }
 }
 
