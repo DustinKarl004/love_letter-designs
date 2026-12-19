@@ -26,7 +26,7 @@
     title: 'Add a title',
     date: 'Date',
     greeting: 'Dear ...,',
-    body: 'Write your letter here...',
+    body: '',
     closing: 'Love,',
     signature: 'Your name',
   };
